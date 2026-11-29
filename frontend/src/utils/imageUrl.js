@@ -5,10 +5,16 @@ export const optimizeCloudinaryUrl = (url, options = {}) => {
   if (!url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
     return url;
   }
+  if (url.includes('/image/upload/f_auto,q_auto,w_1200,c_limit/')) {
+    return url;
+  }
+  if (url.includes('/image/upload/f_auto,q_auto/')) {
+    return url.replace('/image/upload/f_auto,q_auto/', '/image/upload/f_auto,q_auto,w_1200,c_limit/');
+  }
   if (url.includes('/image/upload/f_auto') || url.includes('/image/upload/q_auto') || url.includes('f_auto,q_auto')) {
     return url;
   }
-  const transform = options.transform || 'f_auto,q_auto';
+  const transform = options.transform || 'f_auto,q_auto,w_1200,c_limit';
   return url.replace('/image/upload/', `/image/upload/${transform}/`);
 };
 
