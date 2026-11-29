@@ -731,6 +731,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
                     <img
                       src={getImageUrl(displayImage)}
                       alt={candle.fullName}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-1.5 left-1.5 z-10 bg-gradient-to-r from-amber-600 to-orange-600 text-white text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
@@ -913,6 +915,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
                           <img
                             src={getImageUrl(workshop.coverImage || workshop.image || (isAncestral ? "/uploads/ancestral_healing_webinar_bg.png" : "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80"))}
                             alt={workshop.title}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                           
@@ -1023,6 +1027,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
                 <img 
                   src={getImageUrl('/uploads/theta_healing_service.png')} 
                   alt="Theta Healing" 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" 
                 />
                 <div className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-gold shadow-sm z-20">
@@ -1051,6 +1057,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
                 <img 
                   src={getImageUrl('/uploads/sound_healing_service.png')} 
                   alt="Sound Healing" 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" 
                 />
                 <div className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-gold shadow-sm z-20">
@@ -1079,6 +1087,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
                 <img 
                   src={getImageUrl('/uploads/chakra_healing_service.png')} 
                   alt="Chakra Healing" 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" 
                 />
                 <div className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-gold shadow-sm z-20">
@@ -1107,6 +1117,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
                 <img 
                   src={getImageUrl('/uploads/meditation_service.png')} 
                   alt="Meditation" 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500" 
                 />
                 <div className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-gold shadow-sm z-20">
@@ -1135,6 +1147,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
                 <img 
                   src={getImageUrl('/uploads/oracle_card_reading_service.png')} 
                   alt="Oracle Guidance" 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-[center_35%] group-hover:scale-105 transition-transform duration-500" 
                 />
                 <div className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-gold shadow-sm z-20">
@@ -1163,6 +1177,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
                 <img 
                   src={getImageUrl('/uploads/personal_counselling_service.png')} 
                   alt="Personal Counselling" 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-[center_22%] group-hover:scale-105 transition-transform duration-500" 
                 />
                 <div className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-gold shadow-sm z-20">
@@ -1191,6 +1207,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
                 <img 
                   src={getImageUrl('/uploads/retreat_service.png')} 
                   alt="Spiritual Retreats" 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" 
                 />
                 <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-md text-gold-dark font-sans text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm z-20 flex items-center gap-1 border border-gold/30">
@@ -1233,6 +1251,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
               <img 
                 src={personalizedHealingImg} 
                 alt="Personalized Healing" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" 
               />
             </div>
@@ -1242,6 +1262,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
               <img 
                 src={safeConfidentialImg} 
                 alt="Safe & Confidential" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" 
               />
             </div>
@@ -1251,6 +1273,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
               <img 
                 src={experiencedGuidanceImg} 
                 alt="Experienced Guidance" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" 
               />
             </div>
@@ -1260,6 +1284,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
               <img 
                 src={natureInspiredImg} 
                 alt="Nature Inspired Healing" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" 
               />
             </div>
@@ -1269,6 +1295,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
               <img 
                 src={holisticWellnessImg} 
                 alt="Holistic Wellness" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" 
               />
             </div>
@@ -1278,6 +1306,8 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
               <img 
                 src={trustedByThousandsImg} 
                 alt="Trusted by Thousands" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" 
               />
             </div>

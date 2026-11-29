@@ -320,6 +320,8 @@ const CSR = () => {
                             <img
                               src={photo.src}
                               alt={photo.title}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover object-top group-hover/item:scale-110 transition-transform duration-500"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/80 via-transparent to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity flex items-end p-2">
@@ -348,6 +350,8 @@ const CSR = () => {
                             <img
                               src={photo.src}
                               alt={photo.title}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover group-hover/item:scale-110 transition-transform duration-500"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/80 via-transparent to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity flex items-end p-2">
@@ -376,6 +380,8 @@ const CSR = () => {
                             <img
                               src={photo.src}
                               alt={photo.title}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover object-top group-hover/item:scale-110 transition-transform duration-500"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/80 via-transparent to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity flex items-end p-2.5">
@@ -404,6 +410,8 @@ const CSR = () => {
                             <img
                               src={photo.src}
                               alt={photo.title}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover object-top group-hover/item:scale-110 transition-transform duration-500"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/80 via-transparent to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity flex items-end p-2">
@@ -432,6 +440,8 @@ const CSR = () => {
                             <img
                               src={photo.src}
                               alt={photo.title}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover object-top group-hover/item:scale-110 transition-transform duration-500"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/80 via-transparent to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity flex items-end p-2.5">
