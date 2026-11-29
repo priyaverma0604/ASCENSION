@@ -11,7 +11,8 @@ if (isCloudinaryConfigured) {
     cloudinary: cloudinary,
     params: {
       folder: 'ascension_by_sonali',
-      allowed_formats: ['jpg', 'png', 'jpeg', 'webp']
+      allowed_formats: ['jpg', 'png', 'jpeg', 'webp'],
+      transformation: [{ quality: 'auto', fetch_format: 'auto' }]
     }
   });
   console.log('Multer configured to upload directly to Cloudinary.');

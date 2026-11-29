@@ -56,7 +56,8 @@ async function main() {
       resource_type: 'image'
     });
 
-    const secureUrl = result.secure_url;
+    const optimizeUrl = (u) => (u && u.includes('/image/upload/') && !u.includes('f_auto') ? u.replace('/image/upload/', '/image/upload/f_auto,q_auto/') : u);
+    const secureUrl = optimizeUrl(result.secure_url);
     console.log(`[CLOUDINARY] ${sign} -> ${secureUrl}`);
 
     // Update map keys

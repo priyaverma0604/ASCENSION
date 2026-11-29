@@ -1,12 +1,19 @@
 const Product = require('../models/Product');
 const { isCloudinaryConfigured } = require('../config/cloudinary');
 
+const optimizeCloudinaryUrl = (url) => {
+  if (!url || typeof url !== 'string') return url;
+  if (!url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) return url;
+  if (url.includes('f_auto') || url.includes('q_auto')) return url;
+  return url.replace('/image/upload/', '/image/upload/f_auto,q_auto/');
+};
+
 // Helper to get image paths from req.files
 const getImagesPaths = (req) => {
   if (req.files && req.files.length > 0) {
     return req.files.map(file => {
       if (isCloudinaryConfigured) {
-        return file.path;
+        return optimizeCloudinaryUrl(file.path);
       } else {
         return `/uploads/${file.filename}`;
       }

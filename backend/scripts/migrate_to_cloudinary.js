@@ -72,14 +72,17 @@ const uploadToCloudinary = async (filePath) => {
       resource_type: 'image'
     });
     
-    // Save secure URL
-    urlMap[webPath] = result.secure_url;
-    // Also save variations for robust matching
-    urlMap[relativePath] = result.secure_url;
-    urlMap[`uploads/${relativePath}`] = result.secure_url;
+    // Save secure URL with f_auto,q_auto optimization
+    const optimizeUrl = (u) => (u && u.includes('/image/upload/') && !u.includes('f_auto') ? u.replace('/image/upload/', '/image/upload/f_auto,q_auto/') : u);
+    const optimizedSecureUrl = optimizeUrl(result.secure_url);
 
-    console.log(`[UPLOADED] ${relativePath} -> ${result.secure_url}`);
-    return result.secure_url;
+    urlMap[webPath] = optimizedSecureUrl;
+    // Also save variations for robust matching
+    urlMap[relativePath] = optimizedSecureUrl;
+    urlMap[`uploads/${relativePath}`] = optimizedSecureUrl;
+
+    console.log(`[UPLOADED] ${relativePath} -> ${optimizedSecureUrl}`);
+    return optimizedSecureUrl;
   } catch (err) {
     console.error(`[ERROR] Failed to upload ${relativePath}:`, err.message);
     return null;

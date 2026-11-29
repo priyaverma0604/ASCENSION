@@ -50,16 +50,23 @@ if (fs.existsSync(cloudinaryMapPath)) {
   } catch (e) {}
 }
 
+const optimizeCloudinaryUrl = (url) => {
+  if (!url || typeof url !== 'string') return url;
+  if (!url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) return url;
+  if (url.includes('/image/upload/f_auto') || url.includes('/image/upload/q_auto') || url.includes('f_auto,q_auto')) return url;
+  return url.replace('/image/upload/', '/image/upload/f_auto,q_auto/');
+};
+
 app.use('/uploads', (req, res, next) => {
   const cleanPath = `/uploads${req.path}`;
   if (cloudinaryUrlMap[cleanPath]) {
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    return res.redirect(301, cloudinaryUrlMap[cleanPath]);
+    return res.redirect(301, optimizeCloudinaryUrl(cloudinaryUrlMap[cleanPath]));
   }
   const baseName = req.path.split('/').pop();
   if (baseName && cloudinaryUrlMap[baseName]) {
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    return res.redirect(301, cloudinaryUrlMap[baseName]);
+    return res.redirect(301, optimizeCloudinaryUrl(cloudinaryUrlMap[baseName]));
   }
   next();
 });
