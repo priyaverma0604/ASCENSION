@@ -523,7 +523,7 @@ const ProductDetails = () => {
                   }`}
                   title={`Color 1: ${currentDuoCandle?.name || product.name}`}
                 >
-                  <img src={getImageUrl(product.images[0])} alt={product.name} className="w-full h-full object-contain" />
+                  <img src={getImageUrl(product.images[0], { thumb: true })} alt={product.name} className="w-full h-full object-contain" />
                   {isDuoActive && (
                     <span className="absolute bottom-0.5 inset-x-0 bg-charcoal/80 text-white text-[8px] font-bold text-center py-0.2">Color 1</span>
                   )}
@@ -542,7 +542,7 @@ const ProductDetails = () => {
                     }`}
                     title={`Color 2: ${secondCandle.name}`}
                   >
-                    <img src={getImageUrl(secondCandle.image)} alt={secondCandle.name} className="w-full h-full object-contain" />
+                    <img src={getImageUrl(secondCandle.image, { thumb: true })} alt={secondCandle.name} className="w-full h-full object-contain" />
                     <span className="absolute bottom-0.5 inset-x-0 bg-amber-600 text-white text-[8px] font-bold text-center py-0.2">Color 2</span>
                   </button>
                 )}
@@ -560,7 +560,7 @@ const ProductDetails = () => {
                       activeMedia === 'image' && activeImage === img ? 'border-gold shadow-sm scale-95' : 'border-cream-dark/50 opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img src={getImageUrl(img)} alt={`${product.name} ${idx+2}`} className="w-full h-full object-contain p-1" />
+                    <img src={getImageUrl(img, { thumb: true })} alt={`${product.name} ${idx+2}`} className="w-full h-full object-contain p-1" />
                   </button>
                 ))}
 
@@ -1231,7 +1231,7 @@ const ProductDetails = () => {
                 <div key={p._id} className="glass rounded-xl sm:rounded-2xl overflow-hidden flex flex-col p-2.5 sm:p-4 shadow-xs sm:shadow-sm border border-cream-dark/40 hover:shadow-md transition-all duration-300 relative group">
                   <Link to={`/product/${p._id}`} className="h-32 sm:h-40 bg-cream rounded-lg sm:rounded-xl overflow-hidden mb-2 sm:mb-3 block">
                     <img 
-                      src={p.images && p.images[0] ? getImageUrl(p.images[0]) : "https://images.unsplash.com/photo-1615627121117-e3278bc8b1db?auto=format&fit=crop&w=400&q=80"} 
+                      src={p.images && p.images[0] ? getImageUrl(p.images[0], { thumb: true }) : "https://images.unsplash.com/photo-1615627121117-e3278bc8b1db?auto=format&fit=crop&w=400&q=80"} 
                       alt={p.name} 
                       onError={(e) => {
                         e.currentTarget.onerror = null;

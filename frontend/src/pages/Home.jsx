@@ -729,7 +729,7 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
                 >
                   <Link to={`/product/${productId}`} className="h-32 sm:h-36 bg-cream-light rounded-xl overflow-hidden relative mb-2 block">
                     <img
-                      src={getImageUrl(displayImage)}
+                      src={getImageUrl(displayImage, { thumb: true })}
                       alt={candle.fullName}
                       loading="lazy"
                       decoding="async"
@@ -1025,7 +1025,7 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
             >
               <div className="h-52 rounded-2xl overflow-hidden mb-5 relative bg-cream border border-cream-dark/40 shadow-2xs">
                 <img 
-                  src={getImageUrl('/uploads/theta_healing_service.png')} 
+                  src={getImageUrl('/uploads/theta_healing_service.png', { thumb: true })} 
                   alt="Theta Healing" 
                   loading="lazy"
                   decoding="async"
@@ -1055,7 +1055,7 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
             >
               <div className="h-52 rounded-2xl overflow-hidden mb-5 relative bg-cream border border-cream-dark/40 shadow-2xs">
                 <img 
-                  src={getImageUrl('/uploads/sound_healing_service.png')} 
+                  src={getImageUrl('/uploads/sound_healing_service.png', { thumb: true })} 
                   alt="Sound Healing" 
                   loading="lazy"
                   decoding="async"
@@ -1085,7 +1085,7 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
             >
               <div className="h-52 rounded-2xl overflow-hidden mb-5 relative bg-cream border border-cream-dark/40 shadow-2xs">
                 <img 
-                  src={getImageUrl('/uploads/chakra_healing_service.png')} 
+                  src={getImageUrl('/uploads/chakra_healing_service.png', { thumb: true })} 
                   alt="Chakra Healing" 
                   loading="lazy"
                   decoding="async"
@@ -1115,7 +1115,7 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
             >
               <div className="h-52 rounded-2xl overflow-hidden mb-5 relative bg-cream border border-cream-dark/40 shadow-2xs">
                 <img 
-                  src={getImageUrl('/uploads/meditation_service.png')} 
+                  src={getImageUrl('/uploads/meditation_service.png', { thumb: true })} 
                   alt="Meditation" 
                   loading="lazy"
                   decoding="async"
@@ -1145,7 +1145,7 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
             >
               <div className="h-52 rounded-2xl overflow-hidden mb-5 relative bg-cream border border-cream-dark/40 shadow-2xs">
                 <img 
-                  src={getImageUrl('/uploads/oracle_card_reading_service.png')} 
+                  src={getImageUrl('/uploads/oracle_card_reading_service.png', { thumb: true })} 
                   alt="Oracle Guidance" 
                   loading="lazy"
                   decoding="async"
@@ -1175,7 +1175,7 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
             >
               <div className="h-52 rounded-2xl overflow-hidden mb-5 relative bg-cream border border-cream-dark/40 shadow-2xs">
                 <img 
-                  src={getImageUrl('/uploads/personal_counselling_service.png')} 
+                  src={getImageUrl('/uploads/personal_counselling_service.png', { thumb: true })} 
                   alt="Personal Counselling" 
                   loading="lazy"
                   decoding="async"
@@ -1205,7 +1205,7 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
             >
               <div className="h-52 rounded-2xl overflow-hidden mb-5 relative bg-cream border border-cream-dark/40 shadow-2xs">
                 <img 
-                  src={getImageUrl('/uploads/retreat_service.png')} 
+                  src={getImageUrl('/uploads/retreat_service.png', { thumb: true })} 
                   alt="Spiritual Retreats" 
                   loading="lazy"
                   decoding="async"

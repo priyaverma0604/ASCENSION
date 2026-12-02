@@ -898,7 +898,7 @@ Attached Photo: ${selectedPhoto ? selectedPhoto.name : 'Selfie'}`);
 
                       <Link to={`/product/${product._id}`} className="h-32 sm:h-44 bg-cream rounded-lg sm:rounded-xl overflow-hidden relative mb-2 sm:mb-4 block">
                         <img 
-                          src={product.images && product.images[0] ? getImageUrl(product.images[0]) : "https://images.unsplash.com/photo-1615627121117-e3278bc8b1db?auto=format&fit=crop&w=400&q=80"} 
+                          src={product.images && product.images[0] ? getImageUrl(product.images[0], { thumb: true }) : "https://images.unsplash.com/photo-1615627121117-e3278bc8b1db?auto=format&fit=crop&w=400&q=80"} 
                           alt={product.name} 
                           loading="lazy"
                           decoding="async"
@@ -1604,7 +1604,7 @@ Attached Photo: ${selectedPhoto ? selectedPhoto.name : 'Selfie'}`);
                           {/* Image container */}
                           <Link to={`/product/${product._id}`} className="relative h-44 sm:h-52 w-full bg-cream overflow-hidden block">
                             <img 
-                              src={product.images && product.images[0] ? getImageUrl(product.images[0]) : "https://images.unsplash.com/photo-1615627121117-e3278bc8b1db?auto=format&fit=crop&w=400&q=80"} 
+                              src={product.images && product.images[0] ? getImageUrl(product.images[0], { thumb: true }) : "https://images.unsplash.com/photo-1615627121117-e3278bc8b1db?auto=format&fit=crop&w=400&q=80"} 
                               alt={product.name} 
                               loading="lazy"
                               decoding="async"
@@ -1724,7 +1724,7 @@ Attached Photo: ${selectedPhoto ? selectedPhoto.name : 'Selfie'}`);
                     <div key={item.product._id} className="glass p-4 rounded-xl flex items-center justify-between gap-4 border border-cream-dark/40 font-sans text-xs text-charcoal">
                       <div className="w-14 h-14 rounded-lg bg-cream overflow-hidden shrink-0">
                         <img 
-                          src={item.product.images && item.product.images[0] ? getImageUrl(item.product.images[0]) : ""} 
+                          src={item.product.images && item.product.images[0] ? getImageUrl(item.product.images[0], { thumb: true }) : ""} 
                           alt={item.product.name} 
                           className="w-full h-full object-cover" 
                         />
@@ -2183,7 +2183,7 @@ Attached Photo: ${selectedPhoto ? selectedPhoto.name : 'Selfie'}`);
                     </button>
                     <div className="h-40 bg-cream rounded-xl overflow-hidden mb-3">
                       <img 
-                        src={product.images && product.images[0] ? getImageUrl(product.images[0]) : "https://images.unsplash.com/photo-1615627121117-e3278bc8b1db?auto=format&fit=crop&w=400&q=80"} 
+                        src={product.images && product.images[0] ? getImageUrl(product.images[0], { thumb: true }) : "https://images.unsplash.com/photo-1615627121117-e3278bc8b1db?auto=format&fit=crop&w=400&q=80"} 
                         alt={product.name} 
                         onError={(e) => {
                           e.currentTarget.onerror = null;
@@ -2272,7 +2272,7 @@ Attached Photo: ${selectedPhoto ? selectedPhoto.name : 'Selfie'}`);
                           <div className="flex items-center gap-2">
                             {item.product && (
                               <div className="w-10 h-10 rounded bg-cream overflow-hidden shrink-0">
-                                <img src={item.product.images?.[0] || ""} alt={item.name} className="w-full h-full object-cover" />
+                                <img src={item.product.images?.[0] ? getImageUrl(item.product.images[0], { thumb: true }) : ""} alt={item.name} className="w-full h-full object-cover" />
                               </div>
                             )}
                             <div>

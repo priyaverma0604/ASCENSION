@@ -57,16 +57,27 @@ const optimizeCloudinaryUrl = (url) => {
   return url.replace('/image/upload/', '/image/upload/f_auto,q_auto/');
 };
 
+const resolveMappedUploadTarget = (target) => {
+  if (!target || typeof target !== 'string') return target;
+  if (target.startsWith('/uploads/webp/')) {
+    return `https://ascension.ind.in${target}`;
+  }
+  return optimizeCloudinaryUrl(target);
+};
+
 app.use('/uploads', (req, res, next) => {
+  if (req.path.startsWith('/webp/')) {
+    return next();
+  }
   const cleanPath = `/uploads${req.path}`;
   if (cloudinaryUrlMap[cleanPath]) {
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    return res.redirect(301, optimizeCloudinaryUrl(cloudinaryUrlMap[cleanPath]));
+    return res.redirect(301, resolveMappedUploadTarget(cloudinaryUrlMap[cleanPath]));
   }
   const baseName = req.path.split('/').pop();
   if (baseName && cloudinaryUrlMap[baseName]) {
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    return res.redirect(301, optimizeCloudinaryUrl(cloudinaryUrlMap[baseName]));
+    return res.redirect(301, resolveMappedUploadTarget(cloudinaryUrlMap[baseName]));
   }
   next();
 });
