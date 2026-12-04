@@ -66,9 +66,6 @@ const resolveMappedUploadTarget = (target) => {
 };
 
 app.use('/uploads', (req, res, next) => {
-  if (req.path.startsWith('/webp/')) {
-    return next();
-  }
   const cleanPath = `/uploads${req.path}`;
   if (cloudinaryUrlMap[cleanPath]) {
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');

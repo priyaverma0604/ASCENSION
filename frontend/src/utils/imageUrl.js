@@ -5,7 +5,7 @@ export const optimizeCloudinaryUrl = (url, options = {}) => {
   if (!url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
     return url;
   }
-  const transform = options.thumb ? 'f_auto,q_auto,w_500,c_limit' : (options.transform || 'f_auto,q_auto,w_1200,c_limit');
+  const transform = options.thumb ? 'f_auto,q_auto,w_500,c_limit' : (options.transform || 'f_auto,q_auto');
   if (url.includes('/image/upload/f_auto') || url.includes('/image/upload/q_auto')) {
     return url.replace(/\/image\/upload\/[^/]+\//, `/image/upload/${transform}/`);
   }
