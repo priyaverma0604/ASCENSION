@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext, useRef } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
-import { Search, ShoppingBag, Heart, Trash2, Plus, Minus, CreditCard, Compass, ChevronRight, User, CheckCircle, AlertTriangle, UploadCloud, Smartphone, ShieldCheck, Zap, Camera, RefreshCw, X, Sparkles, Image as ImageIcon, Check, Landmark, Copy, BookOpen } from 'lucide-react';
+import { Search, ShoppingBag, Heart, Trash2, Plus, Minus, CreditCard, Compass, ChevronRight, User, CheckCircle, AlertTriangle, UploadCloud, Smartphone, ShieldCheck, Zap, Camera, RefreshCw, X, Sparkles, Image as ImageIcon, Check, Landmark, Copy } from 'lucide-react';
 import axios from 'axios';
 import { CartContext } from '../context/CartContext';
 import { WishlistContext } from '../context/WishlistContext';
@@ -808,13 +808,6 @@ Attached Photo: ${selectedPhoto ? selectedPhoto.name : 'Selfie'}`);
               Order History
             </button>
           )}
-          <Link
-            to="/catalogue"
-            className="ml-auto text-xs font-bold uppercase tracking-wider pb-2 border-b-2 border-transparent text-gold-dark hover:text-gold transition-all flex items-center gap-1.5 shrink-0"
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>Ritual Catalogue</span>
-          </Link>
         </div>
 
         {/* Tab 1: Product Shop Listing */}
