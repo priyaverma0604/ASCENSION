@@ -17,6 +17,7 @@ import Services from './pages/Services';
 import Programs from './pages/Programs';
 import ProgramDetails from './pages/ProgramDetails';
 import Shop from './pages/Shop';
+import Catalogue from './pages/Catalogue';
 import Community from './pages/Community';
 import NGO from './pages/NGO';
 import CSR from './pages/CSR';
@@ -80,6 +81,7 @@ function App() {
                     <Route path="/webinar/ancestral-healing" element={<Home scrollToWebinar={true} autoOpenAncestral={true} />} />
                     <Route path="/webinars/ancestral-healing" element={<Home scrollToWebinar={true} autoOpenAncestral={true} />} />
                     <Route path="/shop" element={<Shop />} />
+                    <Route path="/catalogue" element={<Catalogue />} />
                     <Route path="/product/:id" element={<ProductDetails />} />
                     <Route path="/community" element={<Community />} />
                     <Route path="/ngo" element={<NGO />} />
