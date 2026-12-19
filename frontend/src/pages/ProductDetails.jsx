@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { 
-  Heart, ShoppingBag, Share2, Plus, Minus, 
+  Heart, ShoppingBag, Share2, Plus, Minus, ArrowLeft,
   ChevronRight, CheckCircle, AlertCircle, Star, MessageSquare,
   Sparkles, Moon, Sun, Flame, ShieldAlert, Play, Video, Film, Check
 } from 'lucide-react';
@@ -389,6 +389,15 @@ const ProductDetails = () => {
         
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-widest text-charcoal-light border-b border-cream-dark/30 pb-3 sm:pb-4 overflow-x-auto scrollbar-none whitespace-nowrap">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="inline-flex items-center gap-1 px-2.5 py-1 mr-1 rounded-lg bg-white border border-cream-dark/50 text-charcoal-dark hover:border-gold hover:text-gold transition-colors shrink-0 cursor-pointer"
+            title="Go back"
+          >
+            <ArrowLeft className="w-3 h-3" />
+            <span>Back</span>
+          </button>
           <Link to="/" className="hover:text-gold transition-colors shrink-0">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 shrink-0" />
           <Link to="/shop" className="hover:text-gold transition-colors shrink-0">Shop</Link>

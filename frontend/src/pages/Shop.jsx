@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useContext, useRef, useMemo } from 'react';
-import { useSearchParams, useNavigate, Link } from 'react-router-dom';
+import React, { useState, useEffect, useLayoutEffect, useContext, useRef, useMemo } from 'react';
+import { useSearchParams, useNavigate, useNavigationType, Link } from 'react-router-dom';
 import { Search, ShoppingBag, Heart, Trash2, Plus, Minus, CreditCard, Compass, ChevronRight, User, CheckCircle, AlertTriangle, UploadCloud, Smartphone, ShieldCheck, Zap, Camera, RefreshCw, X, Sparkles, Image as ImageIcon, Check, Landmark, Copy } from 'lucide-react';
 import axios from 'axios';
-import { cachedGet } from '../utils/apiCache';
+import { cachedGet, peekCache } from '../utils/apiCache';
 import { CartContext } from '../context/CartContext';
 import { WishlistContext } from '../context/WishlistContext';
 import { AuthContext } from '../context/AuthContext';
@@ -48,21 +48,40 @@ export const getZodiacFromDate = (dateString) => {
   return null;
 };
 
+const SHOP_STATE_KEY = 'ascension_shop_state';
+
+const readSavedShopState = () => {
+  try {
+    return JSON.parse(sessionStorage.getItem(SHOP_STATE_KEY) || 'null');
+  } catch {
+    return null;
+  }
+};
+
 const Shop = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
+  const navigationType = useNavigationType();
   const activeTab = searchParams.get('tab') || 'shop'; // 'shop', 'cart', 'wishlist', 'orders'
 
   const { user } = useContext(AuthContext);
   const { cart, addToCart, removeFromCart, updateQuantity, clearCart, getCartCount, getCartTotal } = useContext(CartContext);
   const { wishlist, toggleWishlist, isInWishlist } = useContext(WishlistContext);
 
-  // E-commerce state
-  const [allProducts, setAllProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState('');
-  const [category, setCategory] = useState(searchParams.get('category') || 'All');
-  const [sort, setSort] = useState('');
+  const isBackNav = navigationType === 'POP';
+  const savedShopState = useRef(isBackNav ? readSavedShopState() : null);
+  const cachedProductsData = peekCache('/api/products', { summary: 'true' });
+
+  // E-commerce state (hydrates synchronously from cache so Back navigation never flashes shimmer)
+  const [allProducts, setAllProducts] = useState(() => cachedProductsData?.data || []);
+  const [loading, setLoading] = useState(() => !cachedProductsData?.data);
+  const [search, setSearch] = useState(() => (isBackNav && savedShopState.current?.search) || '');
+  const [category, setCategory] = useState(
+    () => searchParams.get('category') || (isBackNav && savedShopState.current?.category) || 'All'
+  );
+  const [sort, setSort] = useState(() => (isBackNav && savedShopState.current?.sort) || '');
+  const lastScrollYRef = useRef(0);
+  const hasRestoredScrollRef = useRef(false);
   const [myOrders, setMyOrders] = useState([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
 
@@ -141,6 +160,41 @@ const Shop = () => {
   useEffect(() => {
     fetchProducts();
   }, []);
+
+  // Track Shop scroll position continuously so leaving for a product preserves exact offset
+  useEffect(() => {
+    const onScroll = () => {
+      lastScrollYRef.current = window.scrollY || 0;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      try {
+        sessionStorage.setItem(
+          SHOP_STATE_KEY,
+          JSON.stringify({
+            scrollY: lastScrollYRef.current,
+            category,
+            search,
+            sort,
+          })
+        );
+      } catch {}
+    };
+  }, [category, search, sort]);
+
+  // Restore exact scroll offset on Back (POP) once cached or fetched products are in DOM
+  useLayoutEffect(() => {
+    if (!isBackNav || hasRestoredScrollRef.current || loading || allProducts.length === 0) return;
+    const targetY = savedShopState.current?.scrollY;
+    if (typeof targetY === 'number' && targetY > 0) {
+      hasRestoredScrollRef.current = true;
+      window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
+      });
+    }
+  }, [isBackNav, loading, allProducts.length]);
 
   const products = useMemo(() => {
     let list = allProducts;
@@ -557,7 +611,9 @@ Attached Photo: ${selectedPhoto ? selectedPhoto.name : 'Selfie'}`);
   };
 
   const fetchProducts = async () => {
-    setLoading(true);
+    if (allProducts.length === 0) {
+      setLoading(true);
+    }
     try {
       const { data } = await cachedGet('/api/products', {
         params: { summary: 'true' },

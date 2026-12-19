@@ -12,6 +12,13 @@ const buildCacheKey = (url, params = {}) => {
   return `${url}?${query}`;
 };
 
+export const peekCache = (url, params = {}) => {
+  const key = buildCacheKey(url, params);
+  const cached = responseCache.get(key);
+  if (!cached) return null;
+  return cached.data;
+};
+
 /**
  * Deduplicated, TTL-cached GET wrapper around axios.
  * Prevents redundant API calls across page navigation and simultaneous mounts.
