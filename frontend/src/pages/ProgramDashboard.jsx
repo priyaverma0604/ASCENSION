@@ -9,16 +9,18 @@ import {
 } from 'lucide-react';
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
-import navratriBanner from '../assets/navratri_9_days_banner.jpg';
-import day1Img from '../assets/navratri/day1_shailaputri.jpg';
-import day2Img from '../assets/navratri/day2_brahmacharini.jpg';
-import day3Img from '../assets/navratri/day3_chandraghanta.jpg';
-import day4Img from '../assets/navratri/day4_kushmanda.jpg';
-import day5Img from '../assets/navratri/day5_skandamata.jpg';
-import day6Img from '../assets/navratri/day6_katyayani.jpg';
-import day7Img from '../assets/navratri/day7_kalaratri.jpg';
-import day8Img from '../assets/navratri/day8_mahagauri.jpg';
-import day9Img from '../assets/navratri/day9_siddhidatri.jpg';
+import {
+  ASSET_NAVRATRI_9_DAYS_BANNER as navratriBanner,
+  ASSET_NAVRATRI_DAY1_SHAILAPUTRI as day1Img,
+  ASSET_NAVRATRI_DAY2_BRAHMACHARINI as day2Img,
+  ASSET_NAVRATRI_DAY3_CHANDRAGHANTA as day3Img,
+  ASSET_NAVRATRI_DAY4_KUSHMANDA as day4Img,
+  ASSET_NAVRATRI_DAY5_SKANDAMATA as day5Img,
+  ASSET_NAVRATRI_DAY6_KATYAYANI as day6Img,
+  ASSET_NAVRATRI_DAY7_KALARATRI as day7Img,
+  ASSET_NAVRATRI_DAY8_MAHAGAURI as day8Img,
+  ASSET_NAVRATRI_DAY9_SIDDHIDATRI as day9Img
+} from '../data/siteAssets';
 import navratriAssignments from '../data/navratriAssignments';
 
 const NAVRATRI_DAY_IMAGES = {

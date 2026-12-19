@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { Heart, CheckCircle, ShieldCheck, Sparkles, Compass, Lock, Gift, Users, CreditCard } from 'lucide-react';
 import axios from 'axios';
-import sevaLogo from '../assets/seva_logo.png';
-import foodDistributionImg from '../assets/gallery/mahabhoj_4.png';
-import shikshaEducationImg from '../assets/gallery/shiksha_kendra_1.png';
-import womenDignityImg from '../assets/gallery/women_hygiene_2.jpg';
-import shikshaHeroBanner from '../assets/gallery/shiksha_hero_banner.jpg';
+import {
+  ASSET_SEVA_LOGO as sevaLogo,
+  ASSET_GALLERY_MAHABHOJ_4 as foodDistributionImg,
+  ASSET_GALLERY_SHIKSHA_KENDRA_1 as shikshaEducationImg,
+  ASSET_GALLERY_WOMEN_HYGIENE_2 as womenDignityImg,
+  ASSET_GALLERY_SHIKSHA_HERO_BANNER as shikshaHeroBanner
+} from '../data/siteAssets';
 
 const loadRazorpayScript = () => {
   return new Promise((resolve) => {

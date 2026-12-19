@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { Mail, Lock, KeyRound, ArrowLeft, CheckCircle2, RefreshCw, Eye, EyeOff, Sparkles } from 'lucide-react';
-import logo from '../assets/logo.png';
+import {
+  ASSET_LOGO as logo
+} from '../data/siteAssets';
 
 const ForgotPassword = () => {
   const [searchParams] = useSearchParams();

@@ -4,14 +4,16 @@ import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 
-import meditationCircle from '../assets/gallery/meditation_circle_candlelight.png';
-import kunzumSpeaker from '../assets/gallery/kunzum_event_speaker.jpg';
-import healingBooth from '../assets/gallery/healing_booth_reading.jpg';
-import kunzumCommunity from '../assets/gallery/kunzum_community_group.jpg';
-import animalWelfareMoment from '../assets/gallery/animal_welfare_3.jpg';
-import womenHygieneMoment from '../assets/gallery/women_hygiene_2.jpg';
-import mahabhojMoment from '../assets/gallery/mahabhoj_2.png';
-import shikshaKendraMoment from '../assets/gallery/shiksha_kendra_1.png';
+import {
+  ASSET_GALLERY_MEDITATION_CIRCLE_CANDLELIGHT as meditationCircle,
+  ASSET_GALLERY_KUNZUM_EVENT_SPEAKER as kunzumSpeaker,
+  ASSET_GALLERY_HEALING_BOOTH_READING as healingBooth,
+  ASSET_GALLERY_KUNZUM_COMMUNITY_GROUP as kunzumCommunity,
+  ASSET_GALLERY_ANIMAL_WELFARE_3 as animalWelfareMoment,
+  ASSET_GALLERY_WOMEN_HYGIENE_2 as womenHygieneMoment,
+  ASSET_GALLERY_MAHABHOJ_2 as mahabhojMoment,
+  ASSET_GALLERY_SHIKSHA_KENDRA_1 as shikshaKendraMoment
+} from '../data/siteAssets';
 import getImageUrl from '../utils/imageUrl';
 
 const Community = () => {

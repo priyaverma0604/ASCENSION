@@ -1,6 +1,8 @@
 import React from 'react';
 import { Compass, ShieldCheck, HeartHandshake, Eye, Flame } from 'lucide-react';
-import founderImg from '../assets/founder.jpg';
+import {
+  ASSET_FOUNDER as founderImg
+} from '../data/siteAssets';
 
 const About = () => {
   const philosophies = [

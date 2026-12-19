@@ -8,7 +8,9 @@ import {
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
 import EnrollProgramModal from '../components/EnrollProgramModal';
-import navratriBanner from '../assets/navratri_9_days_banner.jpg';
+import {
+  ASSET_NAVRATRI_9_DAYS_BANNER as navratriBanner
+} from '../data/siteAssets';
 import resolveImageUrl from '../utils/imageUrl';
 
 const getImageUrl = (path) => {

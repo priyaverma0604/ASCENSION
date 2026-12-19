@@ -7,7 +7,9 @@ import {
 } from 'lucide-react';
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
-import navratriBanner from '../assets/navratri_9_days_banner.jpg';
+import {
+  ASSET_NAVRATRI_9_DAYS_BANNER as navratriBanner
+} from '../data/siteAssets';
 
 const ThankYouProgram = () => {
   const location = useLocation();

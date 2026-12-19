@@ -4,7 +4,9 @@ import { Menu, X, ShoppingBag, Heart, User, LogOut, ChevronDown } from 'lucide-r
 import { AuthContext } from '../context/AuthContext';
 import { CartContext } from '../context/CartContext';
 import { WishlistContext } from '../context/WishlistContext';
-import logo from '../assets/logo.png';
+import {
+  ASSET_LOGO as logo
+} from '../data/siteAssets';
 import { cachedGet } from '../utils/apiCache';
 
 const Navbar = () => {

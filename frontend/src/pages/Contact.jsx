@@ -2,7 +2,9 @@ import React, { useState, useContext } from 'react';
 import { Mail, Phone, MapPin, CheckCircle, MessageSquare, Compass } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import axios from 'axios';
-import reachOutBanner from '../assets/reach_out_banner.jpg';
+import {
+  ASSET_REACH_OUT_BANNER as reachOutBanner
+} from '../data/siteAssets';
 
 const Contact = () => {
   const { user } = useContext(AuthContext);

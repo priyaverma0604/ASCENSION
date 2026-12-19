@@ -7,7 +7,9 @@ import ScrollToTop from './components/ScrollToTop';
 import VisitorTracker from './components/VisitorTracker';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
-import waterfallBg from './assets/waterfall_bg.jpg';
+import {
+  ASSET_WATERFALL_BG as waterfallBg
+} from './data/siteAssets';
 import { Heart } from 'lucide-react';
 
 // Pages

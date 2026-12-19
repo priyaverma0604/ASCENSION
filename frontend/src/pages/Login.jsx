@@ -2,7 +2,9 @@ import React, { useState, useContext, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
-import logo from '../assets/logo.png';
+import {
+  ASSET_LOGO as logo
+} from '../data/siteAssets';
 
 const Login = () => {
   const { login, user } = useContext(AuthContext);

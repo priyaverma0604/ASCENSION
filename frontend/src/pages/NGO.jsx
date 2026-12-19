@@ -2,29 +2,31 @@ import React, { useState, useContext } from 'react';
 import { Compass, CheckCircle, Heart, Users, BookOpen, Smile, ShieldAlert, GraduationCap, Apple, Flame, Sparkles, Shield, HeartPulse, Leaf, Calendar, Cat } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import axios from 'axios';
-import founderImg from '../assets/founder.jpg';
-import sevaLogo from '../assets/seva_logo.png';
-import animalWelfare1 from '../assets/gallery/animal_welfare_1.jpg';
-import animalWelfare2 from '../assets/gallery/animal_welfare_2.jpg';
-import animalWelfare3 from '../assets/gallery/animal_welfare_3.jpg';
-import animalWelfare4 from '../assets/gallery/animal_welfare_4.jpg';
-import animalWelfare5 from '../assets/gallery/animal_welfare_5.jpg';
-import womenHygiene1 from '../assets/gallery/women_hygiene_1.jpg';
-import womenHygiene2 from '../assets/gallery/women_hygiene_2.jpg';
-import womenHygiene3 from '../assets/gallery/women_hygiene_3.jpg';
-import mahabhoj1 from '../assets/gallery/mahabhoj_1.png';
-import mahabhoj2 from '../assets/gallery/mahabhoj_2.png';
-import mahabhoj3 from '../assets/gallery/mahabhoj_3.png';
-import mahabhoj4 from '../assets/gallery/mahabhoj_4.png';
-import shikshaKendra1 from '../assets/gallery/shiksha_kendra_1.png';
-import shikshaKendra2 from '../assets/gallery/shiksha_kendra_2.png';
-import shikshaKendra3 from '../assets/gallery/shiksha_kendra_3.jpg';
-import shikshaKendra4 from '../assets/gallery/shiksha_kendra_4.jpg';
-import shikshaKendra5 from '../assets/gallery/shiksha_kendra_5.jpg';
-import shikshaKendra6 from '../assets/gallery/shiksha_kendra_6.jpg';
-import healthCommunity1 from '../assets/gallery/health_community_1.png';
-import healthCommunity2 from '../assets/gallery/health_community_2.png';
-import shikshaHeroBanner from '../assets/gallery/shiksha_hero_banner.jpg';
+import {
+  ASSET_FOUNDER as founderImg,
+  ASSET_SEVA_LOGO as sevaLogo,
+  ASSET_GALLERY_ANIMAL_WELFARE_1 as animalWelfare1,
+  ASSET_GALLERY_ANIMAL_WELFARE_2 as animalWelfare2,
+  ASSET_GALLERY_ANIMAL_WELFARE_3 as animalWelfare3,
+  ASSET_GALLERY_ANIMAL_WELFARE_4 as animalWelfare4,
+  ASSET_GALLERY_ANIMAL_WELFARE_5 as animalWelfare5,
+  ASSET_GALLERY_WOMEN_HYGIENE_1 as womenHygiene1,
+  ASSET_GALLERY_WOMEN_HYGIENE_2 as womenHygiene2,
+  ASSET_GALLERY_WOMEN_HYGIENE_3 as womenHygiene3,
+  ASSET_GALLERY_MAHABHOJ_1 as mahabhoj1,
+  ASSET_GALLERY_MAHABHOJ_2 as mahabhoj2,
+  ASSET_GALLERY_MAHABHOJ_3 as mahabhoj3,
+  ASSET_GALLERY_MAHABHOJ_4 as mahabhoj4,
+  ASSET_GALLERY_SHIKSHA_KENDRA_1 as shikshaKendra1,
+  ASSET_GALLERY_SHIKSHA_KENDRA_2 as shikshaKendra2,
+  ASSET_GALLERY_SHIKSHA_KENDRA_3 as shikshaKendra3,
+  ASSET_GALLERY_SHIKSHA_KENDRA_4 as shikshaKendra4,
+  ASSET_GALLERY_SHIKSHA_KENDRA_5 as shikshaKendra5,
+  ASSET_GALLERY_SHIKSHA_KENDRA_6 as shikshaKendra6,
+  ASSET_GALLERY_HEALTH_COMMUNITY_1 as healthCommunity1,
+  ASSET_GALLERY_HEALTH_COMMUNITY_2 as healthCommunity2,
+  ASSET_GALLERY_SHIKSHA_HERO_BANNER as shikshaHeroBanner
+} from '../data/siteAssets';
 
 const NGO = () => {
   const { user } = useContext(AuthContext);

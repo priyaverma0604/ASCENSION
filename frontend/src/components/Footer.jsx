@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Send, Compass } from 'lucide-react';
-import logo from '../assets/logo.png';
+import {
+  ASSET_LOGO as logo
+} from '../data/siteAssets';
 
 const Footer = () => {
   const [email, setEmail] = useState('');

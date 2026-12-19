@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import waterfallBg from '../assets/waterfall_bg.jpg';
+import {
+  ASSET_WATERFALL_BG as waterfallBg
+} from '../data/siteAssets';
 
 const VERTEX_SHADER_SOURCE = `
   attribute vec2 aPosition;
