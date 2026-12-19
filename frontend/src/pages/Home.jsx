@@ -6,7 +6,7 @@ import {
   TrendingUp, ShoppingBag, Eye, HeartHandshake, MapPin, Mail, Phone, CalendarRange,
   Moon, Sun, Zap, Flame, X, Video, ExternalLink
 } from 'lucide-react';
-import axios from 'axios';
+import { cachedGet } from '../utils/apiCache';
 import RegisterWorkshopModal from '../components/RegisterWorkshopModal';
 import RegisterWebinarModal from '../components/RegisterWebinarModal';
 import { DIWALI_DUO_CANDLES } from '../data/diwaliOffers';
@@ -289,13 +289,13 @@ const Home = ({ scrollToWebinar = false, autoOpenAncestral = false }) => {
   const fetchHomeData = async () => {
     try {
       const [resWorkshops, resWebinars, resServices, resTestimonials, resProducts, resDiwali, resRetreats] = await Promise.all([
-        axios.get('/api/workshops?upcoming=true'),
-        axios.get('/api/webinars?upcoming=true'),
-        axios.get('/api/services?limit=6'),
-        axios.get('/api/testimonials?limit=12'),
-        axios.get('/api/products?limit=4'),
-        axios.get('/api/products', { params: { category: 'Diwali Special', limit: 6 } }),
-        axios.get('/api/retreats')
+        cachedGet('/api/workshops', { params: { upcoming: 'true' }, ttlMs: 180000 }),
+        cachedGet('/api/webinars', { params: { upcoming: 'true' }, ttlMs: 300000 }),
+        cachedGet('/api/services', { params: { limit: 6 }, ttlMs: 300000 }),
+        cachedGet('/api/testimonials', { params: { limit: 12 }, ttlMs: 180000 }),
+        cachedGet('/api/products', { params: { limit: 4, summary: 'true' }, ttlMs: 180000 }),
+        cachedGet('/api/products', { params: { category: 'Diwali Special', limit: 6, summary: 'true' }, ttlMs: 180000 }),
+        cachedGet('/api/retreats', { ttlMs: 300000 })
       ]);
 
       let combined = [];

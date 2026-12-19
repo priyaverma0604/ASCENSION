@@ -22,12 +22,25 @@ const getImagesPaths = (req) => {
   return [];
 };
 
+const compactProductDescription = (desc = '') => {
+  if (!desc || typeof desc !== 'string') return '';
+  const trimmed = desc.trim();
+  if (trimmed.length <= 260) return trimmed;
+  const head = trimmed.slice(0, 240).trim();
+  const ingMatch = trimmed.match(/Ingredients:\s*([^\n]+)/i);
+  if (ingMatch && !head.toLowerCase().includes('ingredients:')) {
+    return `${head}... | Ingredients: ${ingMatch[1].trim()}`;
+  }
+  return `${head}...`;
+};
+
 // @desc    Get all products (with search, category, sorting, and pagination filters)
 // @route   GET /api/products
 // @access  Public
 exports.getProducts = async (req, res, next) => {
   try {
-    const { category, search, sort, limit, page } = req.query;
+    const { category, search, sort, limit, page, summary } = req.query;
+    const isSummary = summary === 'true' || summary === '1';
     let query = {};
 
     // Category filter
@@ -43,7 +56,11 @@ exports.getProducts = async (req, res, next) => {
       ];
     }
 
-    let productsQuery = Product.find(query).lean();
+    let productsQuery = Product.find(query);
+    if (isSummary) {
+      productsQuery = productsQuery.select('name category pricing originalPrice stock images rating numReviews createdAt description');
+    }
+    productsQuery = productsQuery.lean();
 
     // Sorting
     if (sort) {
@@ -65,7 +82,15 @@ exports.getProducts = async (req, res, next) => {
       productsQuery = productsQuery.skip((parsedPage - 1) * parsedLimit).limit(parsedLimit);
     }
 
-    const products = await productsQuery;
+    let products = await productsQuery;
+    if (isSummary) {
+      products = products.map((p) => ({
+        ...p,
+        images: Array.isArray(p.images) && p.images.length > 0 ? [p.images[0]] : [],
+        description: compactProductDescription(p.description),
+      }));
+    }
+
     res.json({ success: true, count: products.length, data: products });
   } catch (error) {
     next(error);

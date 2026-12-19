@@ -14,12 +14,15 @@ dotenv.config({ override: true });
 // Connect to Database
 connectDB();
 
+const { apiCacheMiddleware } = require('./middleware/apiCache');
+
 // Initialize Express App
 const app = express();
+app.disable('x-powered-by');
 
 // High-performance gzip/deflate response compression (drastically cuts HTTP bandwidth)
 app.use(compression({
-  threshold: 1024, // Compress responses > 1KB
+  threshold: 512, // Compress responses > 512B
   filter: (req, res) => {
     if (req.headers['x-no-compression']) return false;
     return compression.filter(req, res);
@@ -88,6 +91,9 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads'), {
     res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
   }
 }));
+
+// Public API HTTP cache & mutation invalidation (3 min browser + memory cache)
+app.use(apiCacheMiddleware(180));
 
 // Mount API Routers
 app.use('/api/auth', require('./routes/authRoutes'));

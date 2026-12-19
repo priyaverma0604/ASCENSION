@@ -6,6 +6,7 @@ import {
   Sparkles, Moon, Sun, Flame, ShieldAlert, Play, Video, Film, Check
 } from 'lucide-react';
 import axios from 'axios';
+import { cachedGet, invalidateApiCache } from '../utils/apiCache';
 import { CartContext } from '../context/CartContext';
 import { WishlistContext } from '../context/WishlistContext';
 import { AuthContext } from '../context/AuthContext';
@@ -109,7 +110,7 @@ const ProductDetails = () => {
     setLoading(true);
     setError(null);
     try {
-      const { data } = await axios.get(`/api/products/${id}`);
+      const { data } = await cachedGet(`/api/products/${id}`, { ttlMs: 180000 });
       if (data.success) {
         setProduct(data.data);
         if (data.data.images && data.data.images.length > 0) {
@@ -133,8 +134,9 @@ const ProductDetails = () => {
 
   const fetchRelatedProducts = async (category, currentId) => {
     try {
-      const { data } = await axios.get('/api/products', {
-        params: { category, limit: 4 }
+      const { data } = await cachedGet('/api/products', {
+        params: { category, limit: 5, summary: 'true' },
+        ttlMs: 300000
       });
       if (data.success) {
         // Filter out current product
@@ -344,6 +346,7 @@ const ProductDetails = () => {
     try {
       const { data } = await axios.post(`/api/products/${id}/reviews`, { rating, comment });
       if (data.success) {
+        invalidateApiCache(`/api/products/${id}`);
         setReviewSuccess('Review submitted successfully!');
         setComment('');
         // Reload details to show review

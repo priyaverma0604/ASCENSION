@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { Calendar, ArrowRight, UserCheck, Share2, Copy, Check, MessageCircle, ExternalLink, Sparkles } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
-import axios from 'axios';
+import { cachedGet } from '../utils/apiCache';
 import { AuthContext } from '../context/AuthContext';
 import EnrollProgramModal from '../components/EnrollProgramModal';
 import navratriBanner from '../assets/navratri_9_days_banner.jpg';
@@ -50,7 +50,7 @@ const Programs = () => {
 
   const fetchPrograms = async () => {
     try {
-      const { data } = await axios.get('/api/programs');
+      const { data } = await cachedGet('/api/programs', { ttlMs: 300000 });
       if (data.success) {
         setPrograms(data.data);
       }

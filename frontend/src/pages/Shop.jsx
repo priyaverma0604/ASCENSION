@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useContext, useRef } from 'react';
+import React, { useState, useEffect, useContext, useRef, useMemo } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { Search, ShoppingBag, Heart, Trash2, Plus, Minus, CreditCard, Compass, ChevronRight, User, CheckCircle, AlertTriangle, UploadCloud, Smartphone, ShieldCheck, Zap, Camera, RefreshCw, X, Sparkles, Image as ImageIcon, Check, Landmark, Copy } from 'lucide-react';
 import axios from 'axios';
+import { cachedGet } from '../utils/apiCache';
 import { CartContext } from '../context/CartContext';
 import { WishlistContext } from '../context/WishlistContext';
 import { AuthContext } from '../context/AuthContext';
@@ -57,7 +58,7 @@ const Shop = () => {
   const { wishlist, toggleWishlist, isInWishlist } = useContext(WishlistContext);
 
   // E-commerce state
-  const [products, setProducts] = useState([]);
+  const [allProducts, setAllProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState(searchParams.get('category') || 'All');
@@ -122,34 +123,49 @@ const Shop = () => {
     setTimeout(() => setAddedProductId(null), 1500);
   };
 
-  const [categoriesList, setCategoriesList] = useState([
-    'All', 'Diwali Special', 'Energy Bottles', 'Crystals', 'Pyramids', 'Bath Salts', 'Healing Camphor', 'Healing Oils', 'Candles', 'Wax Tablets', 'Sage Leaves'
-  ]);
-
-  useEffect(() => {
-    fetchCategories();
-  }, []);
-
-  const fetchCategories = async () => {
-    try {
-      const { data } = await axios.get('/api/products/categories');
-      if (data.success && data.data && data.data.length > 0) {
-        const cats = data.data.filter(c => c && c !== 'All');
-        const sortedCats = cats.sort((a, b) => {
-          if (a === 'Diwali Special') return -1;
-          if (b === 'Diwali Special') return 1;
-          return 0;
-        });
-        setCategoriesList(['All', ...sortedCats]);
-      }
-    } catch (err) {
-      console.error('Error fetching categories in Shop:', err.message);
-    }
-  };
+  const categoriesList = useMemo(() => {
+    const defaultCats = [
+      'Diwali Special', 'Energy Bottles', 'Crystals', 'Pyramids', 'Bath Salts', 'Healing Camphor', 'Healing Oils', 'Candles', 'Wax Tablets', 'Sage Leaves'
+    ];
+    const sourceCats = allProducts.length > 0
+      ? Array.from(new Set(allProducts.map(p => p.category).filter(c => c && c !== 'All')))
+      : defaultCats;
+    const sortedCats = sourceCats.sort((a, b) => {
+      if (a === 'Diwali Special') return -1;
+      if (b === 'Diwali Special') return 1;
+      return 0;
+    });
+    return ['All', ...sortedCats];
+  }, [allProducts]);
 
   useEffect(() => {
     fetchProducts();
-  }, [category, sort]);
+  }, []);
+
+  const products = useMemo(() => {
+    let list = allProducts;
+    if (category && category !== 'All') {
+      list = list.filter(p => p.category === category);
+    }
+    const q = search.trim().toLowerCase();
+    if (q) {
+      list = list.filter(p =>
+        p.name?.toLowerCase().includes(q) ||
+        p.category?.toLowerCase().includes(q) ||
+        p.description?.toLowerCase().includes(q)
+      );
+    }
+    if (sort === 'price-low') {
+      return [...list].sort((a, b) => (a.pricing || 0) - (b.pricing || 0));
+    }
+    if (sort === 'price-high') {
+      return [...list].sort((a, b) => (b.pricing || 0) - (a.pricing || 0));
+    }
+    if (sort === 'newest') {
+      return [...list].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+    }
+    return list;
+  }, [allProducts, category, search, sort]);
 
   useEffect(() => {
     if (activeTab === 'orders' && user) {
@@ -293,12 +309,18 @@ const Shop = () => {
   }, [activeTab]);
 
   const fetchAllProductsForCustomise = async () => {
+    if (allProducts.length > 0) {
+      setAllProductsForCustomise(allProducts);
+      return;
+    }
     setLoadingCustomise(true);
     try {
-      const { data } = await axios.get('/api/products', {
-        params: { category: 'All' }
+      const { data } = await cachedGet('/api/products', {
+        params: { summary: 'true' },
+        ttlMs: 300000
       });
       if (data.success) {
+        setAllProducts(data.data);
         setAllProductsForCustomise(data.data);
       }
     } catch (err) {
@@ -537,15 +559,12 @@ Attached Photo: ${selectedPhoto ? selectedPhoto.name : 'Selfie'}`);
   const fetchProducts = async () => {
     setLoading(true);
     try {
-      const { data } = await axios.get('/api/products', {
-        params: {
-          category,
-          sort,
-          search
-        }
+      const { data } = await cachedGet('/api/products', {
+        params: { summary: 'true' },
+        ttlMs: 300000
       });
       if (data.success) {
-        setProducts(data.data);
+        setAllProducts(data.data);
       }
     } catch (err) {
       console.error('Error fetching products:', err.message);
@@ -570,7 +589,6 @@ Attached Photo: ${selectedPhoto ? selectedPhoto.name : 'Selfie'}`);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    fetchProducts();
   };
 
   const handleCategorySelect = (cat) => {

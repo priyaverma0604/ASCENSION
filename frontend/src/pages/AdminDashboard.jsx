@@ -357,8 +357,10 @@ const AdminDashboard = () => {
     let interval;
     if (activeTab === 'analytics' && analyticsAutoRefresh) {
       interval = setInterval(() => {
-        fetchTabData();
-      }, 15000);
+        if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+          fetchTabData();
+        }
+      }, 60000);
     }
     return () => clearInterval(interval);
   }, [activeTab, analyticsAutoRefresh]);

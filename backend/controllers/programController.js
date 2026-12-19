@@ -27,7 +27,12 @@ const getImagesPaths = (req) => {
 // @access  Public
 exports.getPrograms = async (req, res, next) => {
   try {
-    const programs = await Program.find({}).sort({ createdAt: -1 });
+    const isAdmin = req.user && req.user.role === 'admin';
+    let query = Program.find({}).sort({ createdAt: -1 });
+    if (!isAdmin) {
+      query = query.select('-enrolledUsers -zoomLink -whatsappGroupLink');
+    }
+    const programs = await query.lean();
     res.json({ success: true, count: programs.length, data: programs });
   } catch (error) {
     next(error);

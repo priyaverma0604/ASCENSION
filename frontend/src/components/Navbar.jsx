@@ -5,7 +5,7 @@ import { AuthContext } from '../context/AuthContext';
 import { CartContext } from '../context/CartContext';
 import { WishlistContext } from '../context/WishlistContext';
 import logo from '../assets/logo.png';
-import axios from 'axios';
+import { cachedGet } from '../utils/apiCache';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,7 +37,7 @@ const Navbar = () => {
     let isMounted = true;
     const checkLiveWebinars = async () => {
       try {
-        const res = await axios.get('/api/webinars');
+        const res = await cachedGet('/api/webinars', { params: { upcoming: 'true' }, ttlMs: 300000 });
         if (res.data && res.data.success && isMounted) {
           const todayStart = new Date();
           todayStart.setHours(0, 0, 0, 0);

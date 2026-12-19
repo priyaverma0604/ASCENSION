@@ -78,13 +78,22 @@ const VisitorTracker = () => {
   const sendTrackingPing = async (path, title, isHeartbeat = false) => {
     try {
       const visitorId = getVisitorId();
+      if (isHeartbeat) {
+        await axios.post('/api/analytics/track', {
+          visitorId,
+          pagePath: path || window.location.pathname,
+          userId: user?._id || null,
+          isHeartbeat: true
+        });
+        return;
+      }
       const campaign = getCampaignParams();
 
       await axios.post('/api/analytics/track', {
         visitorId,
         pagePath: path || window.location.pathname,
         pageTitle: title || document.title || 'Ascension Page',
-        referrer: isHeartbeat ? '' : (document.referrer || ''),
+        referrer: document.referrer || '',
         userId: user?._id || null,
         userName: user?.name || null,
         userEmail: user?.email || null,
@@ -94,7 +103,7 @@ const VisitorTracker = () => {
         utmContent: campaign.utmContent || '',
         utmTerm: campaign.utmTerm || '',
         fbclid: campaign.fbclid || '',
-        isHeartbeat
+        isHeartbeat: false
       });
     } catch (err) {
       // Silently fail without interrupting user experience
@@ -122,13 +131,13 @@ const VisitorTracker = () => {
     }
   }, [location.pathname, location.search, user?._id]);
 
-  // Keep presence alive every 2 minutes while user actively browses tab
+  // Keep presence alive every 5 minutes while user actively browses tab
   useEffect(() => {
     const interval = setInterval(() => {
       if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
         sendTrackingPing(location.pathname + location.search, document.title, true);
       }
-    }, 120000); // 2 minutes heartbeat
+    }, 300000); // 5 minutes heartbeat
 
     return () => clearInterval(interval);
   }, [location.pathname, user?._id]);

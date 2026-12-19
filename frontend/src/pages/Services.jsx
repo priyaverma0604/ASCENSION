@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Compass, Clock, CheckCircle, ArrowRight, Sparkles } from 'lucide-react';
-import axios from 'axios';
+import { cachedGet } from '../utils/apiCache';
 import BookSessionModal from '../components/BookSessionModal';
 import getImageUrl from '../utils/imageUrl';
 
@@ -46,7 +46,7 @@ const Services = () => {
 
   const fetchServices = async () => {
     try {
-      const resServices = await axios.get('/api/services');
+      const resServices = await cachedGet('/api/services', { ttlMs: 300000 });
       if (resServices.data.success) {
         setServices(resServices.data.data);
       }

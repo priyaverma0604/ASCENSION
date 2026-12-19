@@ -19,17 +19,22 @@ const getSingleImagePath = (req, fieldName) => {
   return '';
 };
 
+let lastWebinarStatusSyncAt = 0;
+
 // @desc    Get all webinars (Public hides Zoom link, Admin shows it)
 // @route   GET /api/webinars
 // @access  Public
 exports.getWebinars = async (req, res, next) => {
   try {
-    // Auto-update past webinars whose date has passed to 'Completed'
-    const now = new Date();
-    await Webinar.updateMany(
-      { date: { $lt: now }, status: 'Upcoming' },
-      { $set: { status: 'Completed' } }
-    );
+    // Auto-update past webinars whose date has passed to 'Completed' (throttled to every 5 min)
+    const nowMs = Date.now();
+    if (nowMs - lastWebinarStatusSyncAt > 5 * 60 * 1000) {
+      lastWebinarStatusSyncAt = nowMs;
+      await Webinar.updateMany(
+        { date: { $lt: new Date(nowMs) }, status: 'Upcoming' },
+        { $set: { status: 'Completed' } }
+      );
+    }
 
     let filter = {};
     if (req.query.upcoming === 'true') {
