@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import axios from 'axios';
 import { cachedGet, invalidateApiCache } from '../utils/apiCache';
+import { updateDocumentSeo } from '../utils/seo';
 import { CartContext } from '../context/CartContext';
 import { WishlistContext } from '../context/WishlistContext';
 import { AuthContext } from '../context/AuthContext';
@@ -113,6 +114,42 @@ const ProductDetails = () => {
       const { data } = await cachedGet(`/api/products/${id}`, { ttlMs: 180000 });
       if (data.success) {
         setProduct(data.data);
+        const prod = data.data;
+        const primaryImg = prod.images?.[0] ? getImageUrl(prod.images[0]) : undefined;
+        const cleanDesc = (prod.description || '').replace(/\n+/g, ' ').trim().slice(0, 155);
+        const priceVal = prod.pricing || (prod.name?.toLowerCase().includes('boat') ? 475 : 375);
+        updateDocumentSeo({
+          title: `${prod.name} (₹${priceVal}) | Buy Online at Ascension`,
+          description: cleanDesc || `Shop ${prod.name} in ${prod.category} from Ascension by Sonali Bhasin Kumar, New Delhi.`,
+          canonicalPath: `/product/${prod._id}`,
+          image: primaryImg,
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: prod.name,
+            image: (prod.images || []).map((u) => getImageUrl(u)),
+            description: (prod.description || '').replace(/\n+/g, ' ').trim().slice(0, 500),
+            category: prod.category,
+            brand: { '@type': 'Brand', name: 'Ascension by Sonali' },
+            offers: {
+              '@type': 'Offer',
+              url: `https://ascension.ind.in/product/${prod._id}`,
+              priceCurrency: 'INR',
+              price: priceVal,
+              availability: prod.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+              seller: { '@id': 'https://ascension.ind.in/#organization' },
+            },
+            ...(prod.numReviews > 0
+              ? {
+                  aggregateRating: {
+                    '@type': 'AggregateRating',
+                    ratingValue: prod.rating || 5,
+                    reviewCount: prod.numReviews,
+                  },
+                }
+              : {}),
+          },
+        });
         if (data.data.images && data.data.images.length > 0) {
           setActiveImage(data.data.images[0]);
           setActiveMedia('image');

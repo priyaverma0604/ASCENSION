@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
 import ScrollToTop from './components/ScrollToTop';
+import SeoManager from './components/SeoManager';
 import VisitorTracker from './components/VisitorTracker';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
@@ -47,6 +48,7 @@ function App() {
         <WishlistProvider>
           <Router>
             <ScrollToTop />
+            <SeoManager />
             <VisitorTracker />
             <CartNotificationToast />
             <div className="flex flex-col min-h-screen bg-[#FFFDF7] text-charcoal relative">

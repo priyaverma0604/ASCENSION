@@ -12,6 +12,7 @@ import {
   ASSET_NAVRATRI_9_DAYS_BANNER as navratriBanner
 } from '../data/siteAssets';
 import resolveImageUrl from '../utils/imageUrl';
+import { updateDocumentSeo } from '../utils/seo';
 
 const getImageUrl = (path) => {
   if (!path) return '';
@@ -44,6 +45,14 @@ const ProgramDetails = ({ autoProgram }) => {
       const { data } = await axios.get(`/api/programs/${id}`);
       if (data.success && data.data) {
         setProgram(data.data);
+        const prog = data.data;
+        const canonical = autoProgram === 'ancestral-healing' ? '/ancestral-healing-program' : `/programs/${prog._id}`;
+        updateDocumentSeo({
+          title: `${prog.title} | Ascension by Sonali Bhasin Kumar`,
+          description: (prog.description || '').replace(/\n+/g, ' ').trim().slice(0, 155),
+          canonicalPath: canonical,
+          image: prog.images?.[0] ? getImageUrl(prog.images[0]) : undefined,
+        });
       } else {
         setError('Program not found.');
       }
